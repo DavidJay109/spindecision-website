@@ -62,4 +62,8 @@ http://localhost:5173
 
 ## License
 
+<<<<<<< HEAD
 This project is licensed under the MIT License.
+=======
+This project is licensed under the MIT License.
+>>>>>>> 4e10f9791fc5ff2b683bebbe9374aa0ac46ebd8a
