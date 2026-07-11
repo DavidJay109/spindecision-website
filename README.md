@@ -29,7 +29,7 @@ SpinDecision is a modern web application that helps users make decisions by spin
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/spindecision-website.git
+git clone https://github.com/DavidJay109/spindecision-website.git
 ```
 
 Navigate to the project folder:
