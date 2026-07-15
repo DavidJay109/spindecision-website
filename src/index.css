@@ -3,7 +3,9 @@
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
-  font-family: Arial, sans-serif;
+    margin: 0;
+    padding-top: 75px;
+    font-family: "Poppins", sans-serif;
+    background: #f8f8fc;
 }
