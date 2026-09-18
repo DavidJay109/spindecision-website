@@ -1,0 +1,160 @@
+.options-panel {
+    width: 100%;
+    max-width: 300px;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    border: 1px solid #e8e4ef;
+    border-radius: 16px;
+}
+
+.options-panel h2 {
+    margin: 0 0 16px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: #4b4563;
+}
+
+.option-input {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.option-input input {
+    flex: 1;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #4b4563;
+
+    background-color: #faf9fc;
+
+    border: 1px solid #e4e0eb;
+    border-radius: 9px;
+
+    outline: none;
+}
+
+.option-input input::placeholder {
+    color: #aaa5b5;
+}
+
+.option-input input:focus {
+    border-color: #766bc9;
+}
+
+.option-input button {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 9px;
+
+    background-color: #766bc9;
+    color: white;
+
+    font-size: 1.3rem;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.option-input button:hover {
+    background-color: #655ab8;
+}
+
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-item {
+    min-height: 40px;
+
+    padding: 4px 6px 4px 12px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #faf9fc;
+
+    border: 1px solid #e8e4ef;
+    border-radius: 10px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+
+    color: #575168;
+}
+
+.option-item:hover {
+    background-color: #f7f4fc;
+}
+
+.delete-button {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #9b96a8;
+
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #f1edfa;
+    color: #766bc9;
+}
+
+/* Dark mode */
+
+body.dark-mode .options-panel {
+    background-color: #242132;
+    border-color: #39354b;
+}
+
+body.dark-mode .options-panel h2 {
+    color: #eeeaf7;
+}
+
+body.dark-mode .option-input input {
+    background-color: #1d1a29;
+    border-color: #39354b;
+    color: #eeeaf7;
+}
+
+body.dark-mode .option-item {
+    background-color: #1d1a29;
+    border-color: #39354b;
+    color: #d8d3e5;
+}
+
+body.dark-mode .option-item:hover {
+    background-color: #29263a;
+}

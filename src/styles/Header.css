@@ -1,77 +1,198 @@
-
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 64px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 24px;
-  background-color: transparent;
-  transition: all 0.3s ease;
-  z-index: 1000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 32px;
+    box-sizing: border-box;
+
+    background-color: transparent;
+
+    transition:
+        background-color 0.3s ease,
+        backdrop-filter 0.3s ease,
+        box-shadow 0.3s ease,
+        border-bottom 0.3s ease;
+
+    z-index: 1000;
 }
 
-/* Scrolled "Glass" State */
 .header.glass {
-  background-color: rgba(252, 248, 255, 0.8); /* surface color with opacity */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(219, 216, 228, 0.5); /* surface-dim */
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: fixed;
+
+    background-color: rgba(252, 248, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(219, 216, 228, 0.5);
+
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-/* Logo Section */
 .logo h2 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #6366f1; /* Primary Indigo */
-  letter-spacing: -0.025em;
-  margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #6366f1;
+    letter-spacing: -0.025em;
+    margin: 0;
 }
 
-/* Navigation Link */
+nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
 nav a {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #1F2937; /* Dark Gray / on-surface */
-  text-decoration: none;
-  transition: color 0.2s ease;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1F2937;
+    text-decoration: none;
 }
 
 nav a:hover {
-  color: #6366f1;
+    color: #6366f1;
 }
 
-/* Icon Button Actions */
 .icons {
-  display: flex;
-  gap: 12px;
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
 }
 
 .icons button {
-  background: none;
-  border: none;
-  padding: 8px;
-  cursor: pointer;
-  color: #5d5b66; /* on-surface-variant */
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: #5d5b66;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
 }
 
 .icons button:hover {
-  background-color: #f5f2fe; /* surface-container-low */
-  color: #6366f1;
-  transform: translateY(-1px);
+    background-color: #f5f2fe;
+    color: #6366f1;
 }
 
-.icons button:active {
-  transform: scale(0.95);
+.help-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(48, 43, 65, 0.35);
+    backdrop-filter: blur(4px);
+
+    z-index: 3000;
+}
+
+.help-modal {
+    width: 90%;
+    max-width: 400px;
+
+    padding: 28px;
+
+    background-color: #ffffff;
+    border: 1px solid #e8e4ef;
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(48, 43, 65, 0.15);
+}
+
+.help-modal h2 {
+    margin: 0 0 18px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.3rem;
+    color: #4b4563;
+}
+
+.help-modal p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #777283;
+}
+
+.help-modal button {
+    width: 100%;
+    height: 42px;
+
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #766bc9;
+    color: white;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.help-modal button:hover {
+    background-color: #655ab8;
+}
+
+/* Dark mode */
+
+body.dark-mode {
+    background-color: #171522;
+}
+
+body.dark-mode .header.glass {
+    background-color: rgba(23, 21, 34, 0.8);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode nav a {
+    color: #eeeaf7;
+}
+
+body.dark-mode .icons button {
+    color: #d8d3e5;
+}
+
+body.dark-mode .icons button:hover {
+    background-color: #29263a;
+}
+
+body.dark-mode .help-modal {
+    background-color: #242132;
+    border-color: #39354b;
+}
+
+body.dark-mode .help-modal h2 {
+    color: #eeeaf7;
+}
+
+body.dark-mode .help-modal p {
+    color: #aaa5b8;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 18px;
+    }
+
+    .logo h2 {
+        font-size: 1.25rem;
+    }
 }

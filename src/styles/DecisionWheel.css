@@ -1,0 +1,227 @@
+.decision-wheel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.wheel-container {
+    position: relative;
+
+    width: 360px;
+    height: 360px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wheel {
+    position: relative;
+
+    width: 340px;
+    height: 340px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    border: 6px solid white;
+
+    box-shadow:
+        0 12px 30px rgba(75, 69, 99, 0.18);
+
+    transition: transform 5s ease-out;
+}
+
+/* Wheel names */
+
+.wheel-label {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100px;
+    height: 24px;
+
+    margin-left: -50px;
+    margin-top: -12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform-origin: center;
+
+    pointer-events: none;
+}
+
+.wheel-label span {
+    width: 100px;
+
+    text-align: center;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    color: #4b4563;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Center */
+
+.wheel-center {
+    position: absolute;
+
+    width: 58px;
+    height: 58px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: white;
+
+    border-radius: 50%;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    color: #766bc9;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+
+    z-index: 5;
+}
+
+/* Pointer */
+
+.pointer {
+    position: absolute;
+
+    top: -2px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-top: 22px solid #4b4563;
+
+    z-index: 10;
+}
+
+/* Spin button */
+
+.spin-button {
+    width: 160px;
+    height: 50px;
+
+    margin-top: 26px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: #766bc9;
+    color: white;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.spin-button:hover:not(:disabled) {
+    background-color: #655ab8;
+    transform: translateY(-1px);
+}
+
+.spin-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.spin-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Dark mode */
+
+body.dark-mode .wheel {
+    border-color: #242132;
+}
+
+body.dark-mode .wheel-center {
+    background-color: #242132;
+    color: #a69be8;
+}
+
+body.dark-mode .wheel-label span {
+    color: #302c3d;
+}
+
+body.dark-mode .pointer {
+    border-top-color: #eeeaf7;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .wheel-container {
+        width: 320px;
+        height: 320px;
+    }
+
+    .wheel {
+        width: 300px;
+        height: 300px;
+    }
+
+    .wheel-label {
+        transform:
+            rotate(var(--angle))
+            translateY(-125px);
+    }
+}
+
+@media (max-width: 400px) {
+    .wheel-container {
+        width: 280px;
+        height: 280px;
+    }
+
+    .wheel {
+        width: 260px;
+        height: 260px;
+    }
+
+    .wheel-label {
+        width: 80px;
+        margin-left: -40px;
+    }
+
+    .wheel-label span {
+        width: 80px;
+        font-size: 0.62rem;
+    }
+}
